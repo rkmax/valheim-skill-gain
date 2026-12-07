@@ -15,7 +15,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string Guid = "rkmax.SkillGain";
     public const string Name = "SkillGain";
-    public const string Version = "1.0.0";
+    public const string Version = "1.0.1";
 
     private const string Section = "Skills";
 
@@ -35,8 +35,7 @@ public class Plugin : BaseUnityPlugin
         {
             if (skill == Skills.SkillType.None || skill == Skills.SkillType.All)
                 continue;
-            float initial = skill == Skills.SkillType.BloodMagic || skill == Skills.SkillType.ElementalMagic ? 2f : 1f;
-            Multipliers[skill] = Config.Bind(Section, skill.ToString(), initial,
+            Multipliers[skill] = Config.Bind(Section, skill.ToString(), 1f,
                 new ConfigDescription($"{skill} experience multiplier. 1 is vanilla, 0 stops it.", range));
         }
         Config.SaveOnConfigSet = false;
