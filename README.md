@@ -28,3 +28,7 @@ dotnet build src/SkillGain -c Release -p:Deploy=true   # close the game first
 ## Credits
 
 Inspired by [SkillGainModifier](https://thunderstore.io/c/valheim/p/JuJuz1/SkillGainModifier/) by JuJuz1, which does the same thing. The code is new; none of it comes from that mod.
+
+## License
+
+[MIT](LICENSE)
