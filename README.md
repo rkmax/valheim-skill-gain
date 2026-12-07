@@ -1,19 +1,30 @@
 # SkillGain
 
-Valheim BepInEx mod. Multiplies the experience gained in any skill, each with its own value.
+Level up your skills faster, or slower. You set a multiplier for each skill.
 
-Config file `BepInEx/config/rkmax.SkillGain.cfg`, section `Skills`: one key per vanilla skill (`Swords`, `Bows`, `BloodMagic`, `ElementalMagic`, `Run`, `Sneak`, ...), each a multiplier from 0 to 100. `1` is vanilla and `0` stops that skill's experience. Every skill starts at `1` except `BloodMagic` and `ElementalMagic`, which start at `2`. The file is written in full on the first launch.
+## How it works
 
-Each gain fills at most one level and the rest is dropped (`Skills.Skill.Raise`), so a high value levels about once per gain until the level requirement passes it.
+- `1` is normal, `2` is double XP, `0` stops that skill. The max is `100`.
+- Every skill starts at `1`, except Blood Magic and Elemental Magic, which start at `2`.
+- It also counts the XP your skeletons and Spirit Caller animals give you.
+- It stacks with the server's skill gain world modifier and with food or potion effects.
+- It doesn't change what you lose when you die.
+- One gain gives at most one level. With a big multiplier you get about one level per hit, until a level needs more XP than one hit gives.
 
-Covers experience from your own actions and the experience your summons (skeletons, Spirit Caller animals) give you. Stacks with the server's skill gain world modifier and with status effects that change skill gain. Does not change the skill loss on death.
+You can edit the file while you play: the next gain uses the new value, and a message lists the skills that are not at `1`.
 
-The file is watched while the game runs: edit a value and the next gain uses it. A message lists the skills not at 1.
+## Install
 
-Client only, other players need nothing: skills live on each character and are raised by its own client.
+Only you need it, nothing on the server. Needs [BepInExPack Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/). Put `SkillGain.dll` in `BepInEx/plugins`.
 
-Build and deploy (game closed): `dotnet build src/SkillGain -c Release -p:Deploy=true`.
+Settings: `BepInEx/config/rkmax.SkillGain.cfg`, section `[Skills]`, one line per skill (`Swords`, `Bows`, `BloodMagic`, `Run`, `Sneak`, ...).
+
+## Build
+
+```sh
+dotnet build src/SkillGain -c Release -p:Deploy=true   # close the game first
+```
 
 ## Credits
 
-Inspired by [SkillGainModifier](https://thunderstore.io/c/valheim/p/JuJuz1/SkillGainModifier/) by JuJuz1, which takes the same approach (a prefix on `Skills.RaiseSkill`). The code is new; none of it comes from that mod.
+Inspired by [SkillGainModifier](https://thunderstore.io/c/valheim/p/JuJuz1/SkillGainModifier/) by JuJuz1, which does the same thing. The code is new; none of it comes from that mod.
