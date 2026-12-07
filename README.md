@@ -30,6 +30,10 @@ Settings: `BepInEx/config/rkmax.SkillGain.cfg`, section `[Skills]`, one line per
 dotnet build src/SkillGain -c Release -p:Deploy=true   # close the game first
 ```
 
+## More mods
+
+Part of [NO fun mods](https://rkmax.github.io/valheim-no-fun-mods/), the index of my Valheim mods: each one removes something the game makes you suffer.
+
 ## Credits
 
 Inspired by [SkillGainModifier](https://thunderstore.io/c/valheim/p/JuJuz1/SkillGainModifier/) by JuJuz1, which does the same thing. The code is new; none of it comes from that mod.
