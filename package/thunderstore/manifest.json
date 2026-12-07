@@ -1,0 +1,9 @@
+{
+  "name": "SkillGain",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/rkmax/valheim-skill-gain",
+  "description": "Level up your skills faster, or slower. You set a multiplier for each skill.",
+  "dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2351"
+  ]
+}
