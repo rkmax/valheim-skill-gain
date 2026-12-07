@@ -13,3 +13,7 @@ The file is watched while the game runs: edit a value and the next gain uses it.
 Client only, other players need nothing: skills live on each character and are raised by its own client.
 
 Build and deploy (game closed): `dotnet build src/SkillGain -c Release -p:Deploy=true`.
+
+## Credits
+
+Inspired by [SkillGainModifier](https://thunderstore.io/c/valheim/p/JuJuz1/SkillGainModifier/) by JuJuz1, which takes the same approach (a prefix on `Skills.RaiseSkill`). The code is new; none of it comes from that mod.
