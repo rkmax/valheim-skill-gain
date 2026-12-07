@@ -44,7 +44,7 @@ public class Plugin : BaseUnityPlugin
         _configWrite = WriteTime();
         _harmony = new Harmony(Guid);
         _harmony.PatchAll();
-        Log.LogInfo(Summary());
+        Log.LogInfo(Summary(false));
     }
 
     private void OnDestroy()
@@ -52,13 +52,21 @@ public class Plugin : BaseUnityPlugin
         _harmony?.UnpatchSelf();
     }
 
-    private static string Summary()
+    // The log keeps the enum names; the on-screen message uses the game's skill names and language.
+    private static string Summary(bool localized)
     {
         string changed = string.Join(", ", Multipliers
             .Where(kv => kv.Value.Value != 1f)
-            .Select(kv => $"{kv.Key} x{kv.Value.Value:0.##}"));
-        return changed.Length == 0 ? "Skills: all vanilla" : "Skills: " + changed;
+            .Select(kv => $"{(localized ? SkillName(kv.Key) : kv.Key.ToString())} x{kv.Value.Value:0.##}"));
+        if (!localized)
+            return changed.Length == 0 ? "Skills: all vanilla" : "Skills: " + changed;
+        return changed.Length == 0
+            ? Text.T("Skills: all vanilla", "Habilidades: todas normales")
+            : Text.T("Skills: ", "Habilidades: ") + changed;
     }
+
+    private static string SkillName(Skills.SkillType skill) =>
+        Localization.instance.Localize("$skill_" + skill.ToString().ToLower());
 
     private DateTime WriteTime()
     {
@@ -79,10 +87,9 @@ public class Plugin : BaseUnityPlugin
         _configWrite = write;
         Config.Reload();
 
-        string text = Summary();
-        Log.LogInfo(text);
+        Log.LogInfo(Summary(false));
         if (Player.m_localPlayer != null && MessageHud.instance != null)
-            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, text);
+            MessageHud.instance.ShowMessage(MessageHud.MessageType.Center, Summary(true));
     }
 }
 
